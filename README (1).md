@@ -89,4 +89,4 @@ and the files in `reports/` from steps 3 and 2.
 
 ## References
 
-See the Reference List in the report (Harvard style).
+See the Reference List in the report.
