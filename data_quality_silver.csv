@@ -1,0 +1,64 @@
+check,table,violations,level,status
+unique customer_id,customers,0,ERROR,PASS
+not null customer_id,customers,0,ERROR,PASS
+unique product_id,products,0,ERROR,PASS
+not null product_id,products,0,ERROR,PASS
+unique session_id,sessions,0,ERROR,PASS
+not null session_id,sessions,0,ERROR,PASS
+unique event_id,events,0,ERROR,PASS
+not null event_id,events,0,ERROR,PASS
+unique order_id,orders,0,ERROR,PASS
+not null order_id,orders,0,ERROR,PASS
+unique review_id,reviews,0,ERROR,PASS
+not null review_id,reviews,0,ERROR,PASS
+customer_id exists in parent,sessions,0,ERROR,PASS
+session_id exists in parent,events,0,ERROR,PASS
+product_id exists in parent,events,0,ERROR,PASS
+customer_id exists in parent,orders,0,ERROR,PASS
+order_id exists in parent,order_items,0,ERROR,PASS
+product_id exists in parent,order_items,0,ERROR,PASS
+order_id exists in parent,reviews,0,ERROR,PASS
+product_id exists in parent,reviews,0,ERROR,PASS
+price > 0 and price >= cost,products,0,ERROR,PASS
+rating between 1 and 5,reviews,0,ERROR,PASS
+quantity > 0 and unit_price > 0,order_items,0,ERROR,PASS
+event_type in known set,events,0,ERROR,PASS
+age between 0 and 120,customers,0,WARN,PASS
+total_usd <= subtotal_usd,orders,0,ERROR,PASS
+purchase events equal orders,events/orders,0,ERROR,PASS
+event_ts not before session start,events,0,WARN,PASS
+session not before customer signup_date,sessions,60411,WARN,WARN
+cast ok: customer_id,customers,0,ERROR,PASS
+cast ok: age,customers,0,ERROR,PASS
+cast ok: signup_date,customers,0,ERROR,PASS
+cast ok: product_id,products,0,ERROR,PASS
+cast ok: price_usd,products,0,ERROR,PASS
+cast ok: cost_usd,products,0,ERROR,PASS
+cast ok: margin_usd,products,0,ERROR,PASS
+cast ok: session_id,sessions,0,ERROR,PASS
+cast ok: customer_id,sessions,0,ERROR,PASS
+cast ok: start_time,sessions,0,ERROR,PASS
+cast ok: event_id,events,0,ERROR,PASS
+cast ok: session_id,events,0,ERROR,PASS
+cast ok: timestamp,events,0,ERROR,PASS
+cast ok: product_id,events,0,ERROR,PASS
+cast ok: qty,events,0,ERROR,PASS
+cast ok: cart_size,events,0,ERROR,PASS
+cast ok: discount_pct,events,0,ERROR,PASS
+cast ok: amount_usd,events,0,ERROR,PASS
+cast ok: order_id,orders,0,ERROR,PASS
+cast ok: customer_id,orders,0,ERROR,PASS
+cast ok: order_time,orders,0,ERROR,PASS
+cast ok: discount_pct,orders,0,ERROR,PASS
+cast ok: subtotal_usd,orders,0,ERROR,PASS
+cast ok: total_usd,orders,0,ERROR,PASS
+cast ok: order_id,order_items,0,ERROR,PASS
+cast ok: product_id,order_items,0,ERROR,PASS
+cast ok: unit_price_usd,order_items,0,ERROR,PASS
+cast ok: quantity,order_items,0,ERROR,PASS
+cast ok: line_total_usd,order_items,0,ERROR,PASS
+cast ok: review_id,reviews,0,ERROR,PASS
+cast ok: order_id,reviews,0,ERROR,PASS
+cast ok: product_id,reviews,0,ERROR,PASS
+cast ok: rating,reviews,0,ERROR,PASS
+cast ok: review_time,reviews,0,ERROR,PASS

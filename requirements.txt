@@ -1,0 +1,24 @@
+# Big-data / ETL
+pyspark>=3.5.1,<4.0
+pyarrow>=14
+
+# Data science
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.4
+joblib>=1.3
+
+# Visualisation
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.18
+
+# Serving and dashboard
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.5
+streamlit>=1.32
+
+# Testing
+pytest>=8.0
+httpx>=0.27
