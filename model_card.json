@@ -1,0 +1,42 @@
+{
+  "task": "predict whether a viewed product is added to the cart later in the same session",
+  "selected_model": "Boosting: price + category",
+  "estimator": "HistGradientBoostingClassifier",
+  "params": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15
+  },
+  "features": [
+    "price_usd",
+    "category"
+  ],
+  "categorical": [
+    "category"
+  ],
+  "categories": {
+    "category": [
+      "Beauty",
+      "Books",
+      "Electronics",
+      "Fashion",
+      "Home & Kitchen",
+      "Sports",
+      "Toys"
+    ]
+  },
+  "price_range_usd": [
+    3.5,
+    596.62
+  ],
+  "train_period": "2022-01-01 to 2024-01-01",
+  "validation_period": "2024-01-01 to 2025-01-01",
+  "test_period": "from 2025-01-01",
+  "test_metrics": {
+    "roc_auc": 0.598614031867154,
+    "pr_auc": 0.32228141598980764,
+    "log_loss": 0.5644109951144015,
+    "brier": 0.1905408011477632
+  },
+  "sklearn_version": "1.6.1",
+  "python_version": "3.13.18"
+}
